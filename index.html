@@ -297,7 +297,7 @@ body.dense .tk-m{margin-top:1px}
 @keyframes hgiH{to{width:calc(100% + 12px)}}
 @media (prefers-reduced-motion:reduce){#hgi{display:none}*{transition-duration:.01s!important;animation-duration:.01s!important}}
 @media (min-width:900px){.lg{grid-template-columns:1fr 1fr 1fr}}
-</style>
+@media (pointer:coarse){*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}</style>
 <!-- SEO:start (tools/seo.mjs üretir, elle değiştirme) -->
 <link rel="canonical" href="https://tassamet47.github.io/tikle/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -477,10 +477,10 @@ function swAct(a,id){if(a==='done')complete(id);else if(a==='tomorrow')postpone(
 
 /* ---------- ses, konfeti ---------- */
 let AC;function tick(ok){if(!S.cfg.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[[880,0],[1320,.07]].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.16);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}}
-function party(){const c=$('#cf'),x=c.getContext('2d'),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+function party(){const c=$('#cf'),x=c.getContext('2d'),D=Math.min(1.5,devicePixelRatio||1),W=c.width=innerWidth*D,H=c.height=innerHeight*D;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
  const cs=[getComputedStyle(document.body).getPropertyValue('--acc'),getComputedStyle(document.body).getPropertyValue('--hl'),'#2FA36C','#E5483B','#8A5CF6'];
  const P=Array.from({length:110},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.028-H*.006,r:Math.random()*6+4,c:cs[Math.floor(Math.random()*cs.length)],a:Math.random()*6,s:(Math.random()-.5)*.3}));let n=0;
- (function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2*devicePixelRatio/1.5,p.r*devicePixelRatio/1.5);x.restore()});if(++n<120)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})()}
+ (function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2*D/1.5,p.r*D/1.5);x.restore()});if(++n<120)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})()}
 
 /* ---------- toast ---------- */
 let TT;function toast(msg,btn,fn){const el=$('#toast');el.querySelector('span').textContent=msg;const b=el.querySelector('button');b.textContent=btn||'';b.onclick=()=>{el.classList.remove('in');fn&&fn()};el.classList.add('in');clearTimeout(TT);TT=setTimeout(()=>el.classList.remove('in'),btn?5000:2200)}
